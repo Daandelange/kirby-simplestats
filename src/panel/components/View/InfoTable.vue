@@ -1,6 +1,12 @@
 <template>
   <k-section :label="label">
-    <div class="k-simplestats-info-table k-table">
+    <k-empty
+      v-if="isLoading"
+      icon="loader"
+      layout="cards"
+      :text="$t('simplestats.chart.loading')"
+    />
+    <div v-else class="k-simplestats-info-table k-table">
       <table>
         <tbody>
           <tr v-for="(row, i) in previewData" :key="i">
@@ -37,6 +43,10 @@ export default {
 
   props: {
     label: String,
+    isLoading: {
+      type: Boolean,
+      default: false
+    },
     rows: {
       type: Array,
       default: () => []

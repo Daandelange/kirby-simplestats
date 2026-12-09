@@ -10,38 +10,47 @@
       />
     </template>
 
-    <k-input
-      v-if="isSearchable && showSearch"
-      ref="searchInput"
-      :value="searchTerm"
-      @input="searchTerm = $event"
-      icon="search"
-      type="text"
-      class="k-modellist-field-search"
-      :placeholder="$t('simplestats.table.filter.placeholder')"
+    <k-empty
+      v-if="isLoading"
+      icon="loader"
+      layout="cards"
+      :text="$t('simplestats.chart.loading')"
     />
 
-    <k-table
-      :index="false"
-      :columns="columns"
-      :rows="paginatedRows"
-      :empty="emptyText"
-      @header="onHeaderClick"
-      @cell="onCellClick"
-    />
-
-    <div
-      v-if="sortedFilteredRows.length > pageSize"
-      class="k-simplestats-filter-table-pagination"
-    >
-      <k-pagination
-        :page="page"
-        :total="sortedFilteredRows.length"
-        :limit="pageSize"
-        :details="true"
-        @paginate="page = $event.page"
+    <template v-else>
+      <k-input
+        v-if="isSearchable && showSearch"
+        ref="searchInput"
+        :value="searchTerm"
+        @input="searchTerm = $event"
+        icon="search"
+        type="text"
+        class="k-modellist-field-search"
+        :placeholder="$t('simplestats.table.filter.placeholder')"
       />
-    </div>
+
+      <k-table
+        :index="false"
+        :columns="columns"
+        :rows="paginatedRows"
+        :empty="emptyText"
+        @header="onHeaderClick"
+        @cell="onCellClick"
+      />
+
+      <div
+        v-if="sortedFilteredRows.length > pageSize"
+        class="k-simplestats-filter-table-pagination"
+      >
+        <k-pagination
+          :page="page"
+          :total="sortedFilteredRows.length"
+          :limit="pageSize"
+          :details="true"
+          @paginate="page = $event.page"
+        />
+      </div>
+    </template>
   </k-section>
 </template>
 
@@ -50,6 +59,10 @@ export default {
   props: {
     label: String,
     columns: Object,
+    isLoading: {
+      type: Boolean,
+      default: false
+    },
     rows: {
       type: Array,
       default: () => []

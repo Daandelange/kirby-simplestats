@@ -52,6 +52,7 @@
         :label="$t('simplestats.referers.allreferers')"
         :rows="table.rows"
         :columns="table.columns"
+        :is-loading="isLoading"
       />
     </k-column>
   </k-grid>

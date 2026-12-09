@@ -76,6 +76,7 @@
         :label="$t('simplestats.visits.visitedpages')"
         :rows="table.rows"
         :columns="table.columns"
+        :is-loading="isLoading"
         @row="onRowClick"
       />
     </k-column>

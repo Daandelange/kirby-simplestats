@@ -13,19 +13,26 @@
           <div class="k-table">
             <table>
               <tbody>
-                <tr>
-                  <th data-mobile="true">{{ $t('simplestats.info.testers.device.current.useragent') }}</th>
-                  <td data-mobile="true" colspan="2" class="k-table-cell">
-                    <k-text-field-preview :value="currentUserAgent" />
+                <tr v-if="isLoadingUserAgent">
+                  <td colspan="3">
+                    <k-empty icon="loader" layout="cards" :text="$t('simplestats.chart.loading')" />
                   </td>
                 </tr>
+                <template v-else>
+                  <tr>
+                    <th data-mobile="true">{{ $t('simplestats.info.testers.device.current.useragent') }}</th>
+                    <td data-mobile="true" colspan="2" class="k-table-cell">
+                      <k-text-field-preview :value="currentUserAgent" />
+                    </td>
+                  </tr>
 
-                <tr>
-                  <th data-mobile="true">{{ $t('simplestats.info.testers.device.current.detected') }}</th>
-                  <td data-mobile="true" colspan="2" class="k-table-cell">
-                    <k-text-field-preview :value="this.formatDevice(this.currentDevice)" />
-                  </td>
-                </tr>
+                  <tr>
+                    <th data-mobile="true">{{ $t('simplestats.info.testers.device.current.detected') }}</th>
+                    <td data-mobile="true" colspan="2" class="k-table-cell">
+                      <k-text-field-preview :value="this.formatDevice(this.currentDevice)" />
+                    </td>
+                  </tr>
+                </template>
 
                 <tr>
                   <th data-mobile="true">{{ $t('simplestats.info.testers.device.custom.useragent') }}</th>
@@ -36,8 +43,10 @@
                     <k-button
                       size="sm"
                       variant="filled"
-                      :disabled="!customUserAgent"
-                      :text="$t('simplestats.info.testers.button')"
+                      :disabled="!customUserAgent || isTestingUserAgent"
+                      :icon="isTestingUserAgent ? 'loader' : null"
+                      :text="isTestingUserAgent ? '' : $t('simplestats.info.testers.button')"
+                      :aria-label="$t('simplestats.info.testers.button')"
                       @click="testUserAgent"
                     />
                   </td>
@@ -73,8 +82,10 @@
                     <k-button
                       size="sm"
                       variant="filled"
-                      :disabled="!refererUrl"
-                      :text="$t('simplestats.info.testers.button')"
+                      :disabled="!refererUrl || isTestingReferer"
+                      :icon="isTestingReferer ? 'loader' : null"
+                      :text="isTestingReferer ? '' : $t('simplestats.info.testers.button')"
+                      :aria-label="$t('simplestats.info.testers.button')"
                       @click="testReferer"
                     />
                   </td>
@@ -137,7 +148,7 @@
             />
             <k-button
               variant="filled"
-              :disabled="!generatorConsent"
+              :disabled="!generatorConsent || isGenerating"
               :icon="isGenerating ? 'loader' : null"
               :text="$t('simplestats.info.testers.generator.button')"
               @click="generateStats"
@@ -175,6 +186,7 @@
           <k-bar>
             <k-button
               variant="filled"
+              :disabled="isTesting"
               :icon="isTesting ? 'loader' : null"
               :text="$t('simplestats.info.testers.tfutility.button')"
               @click="testTimeframeUtility"
@@ -204,14 +216,17 @@ export default {
     tfTo.setDate(to.getDate() + 365*5); // today + 5y
 
     return {
+      isLoadingUserAgent: true,
       currentDevice: null,
       currentUserAgent: '',
 
       customUserAgent: '',
       customDevice: null,
+      isTestingUserAgent: false,
 
       refererUrl: '',
       refererResponse: null,
+      isTestingReferer: false,
 
       isGenerating: false,
       generatorMode: 'randommulti',
@@ -281,18 +296,34 @@ export default {
     },
 
     async getCurrentUserAgent() {
-      const response = await this.$api.get('simplestats/testers/user-agent');
-      this.currentUserAgent = response.userAgent;
-      this.currentDevice = response.deviceInfo;
+      try {
+        const response = await this.$api.get('simplestats/testers/user-agent');
+        this.currentUserAgent = response.userAgent;
+        this.currentDevice = response.deviceInfo;
+      } finally {
+        this.isLoadingUserAgent = false;
+      }
     },
 
     async testUserAgent() {
-      const response = await this.$api.get('simplestats/testers/user-agent?ua=' + encodeURIComponent(this.customUserAgent));
-      this.customDevice = response.deviceInfo;
+      this.isTestingUserAgent = true;
+
+      try {
+        const response = await this.$api.get('simplestats/testers/user-agent?ua=' + encodeURIComponent(this.customUserAgent));
+        this.customDevice = response.deviceInfo;
+      } finally {
+        this.isTestingUserAgent = false;
+      }
     },
 
     async testReferer() {
-      this.refererResponse = await this.$api.get('simplestats/testers/referer?url=' + encodeURIComponent(this.refererUrl));
+      this.isTestingReferer = true;
+
+      try {
+        this.refererResponse = await this.$api.get('simplestats/testers/referer?url=' + encodeURIComponent(this.refererUrl));
+      } finally {
+        this.isTestingReferer = false;
+      }
     },
 
     async generateStats() {
