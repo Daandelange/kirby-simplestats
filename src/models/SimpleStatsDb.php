@@ -77,6 +77,7 @@ function getNumPeriodsFromDates(int $from, int $to) : int {
 class SimpleStatsDb
 {
     private static $database = null; // Db singleton
+    private static ?int $databaseQueryLimit = null;
 
     // Db version needed for this script
     const engineDbVersion = 3;
@@ -94,6 +95,21 @@ class SimpleStatsDb
             self::createDBInstance();
         }
         return self::$database;
+    }
+
+    protected static function getDatabaseQueryLimit(): int {
+        if (self::$databaseQueryLimit !== null) {
+            return self::$databaseQueryLimit;
+        }
+
+        $default = 1000000;
+        $limit = option('daandelange.simplestats.tracking.databaseQueryLimit', $default);
+        if ((is_int($limit) || (is_string($limit) && ctype_digit($limit))) && (int)$limit > 0) {
+            return self::$databaseQueryLimit = (int)$limit;
+        }
+
+        Logger::LogWarning('Invalid tracking.databaseQueryLimit option; expected a positive integer. Using '.$default.'.');
+        return self::$databaseQueryLimit = $default;
     }
 
     private static function createDBInstance() : bool {
@@ -382,7 +398,7 @@ class SimpleStatsDb
                                     }
                                 }
                                 // Select duplicates
-                            	$selectDuplicates = 'SELECT min(`id`) as "idtokeep", `uid`, COUNT(`id`)  as "numentries", `monthyear`, '.$hitsQueryPart.' FROM `pagevisits` GROUP BY  `uid`, `monthyear` HAVING COUNT(`id`) > 1 LIMIT '.SIMPLESTATS_DUMMY_DB_LIMIT.';';
+                                $selectDuplicates = 'SELECT min(`id`) as "idtokeep", `uid`, COUNT(`id`)  as "numentries", `monthyear`, '.$hitsQueryPart.' FROM `pagevisits` GROUP BY  `uid`, `monthyear` HAVING COUNT(`id`) > 1 LIMIT '.self::getDatabaseQueryLimit().';';
 
                             	// For each duplicate, merge hits and only keep the one with the lowest ID.
                             	if($duplicatesResult = $db->query($selectDuplicates)){

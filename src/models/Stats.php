@@ -31,7 +31,7 @@ class Stats extends SimpleStatsDb {
     public static function getDatabaseInfo(): array {
         $dbVersion = '';
         $dbArray = [];
-        $dbvQ = self::database()->query('SELECT `version`, `migrationdate` FROM `simplestats` ORDER BY `migrationdate` DESC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $dbvQ = self::database()->query('SELECT `version`, `migrationdate` FROM `simplestats` ORDER BY `migrationdate` DESC LIMIT 0,'.self::getDatabaseQueryLimit());
         if( $dbvQ ){
             if( $dbvQ->isNotEmpty() ){
                 $dbVersion = intval($dbvQ->first()->version, 10);
@@ -102,7 +102,7 @@ class Stats extends SimpleStatsDb {
         foreach($monthyearTables as $i => $my) {
             $queryStr.= 'SELECT `monthyear` FROM `'.$my.'` '.(($pageUid)?' WHERE `uid` = "'.$pageUid.'"':'').(($i===(count($monthyearTables)-1))?') ':'UNION ALL ');
         }
-        $queryStr .= ' LIMIT 0, '.SIMPLESTATS_DUMMY_DB_LIMIT;
+        $queryStr .= ' LIMIT 0, '.self::getDatabaseQueryLimit();
         $result = self::database()->query($queryStr);
 
         if($result && $result->get("0", false)){
@@ -169,7 +169,7 @@ class Stats extends SimpleStatsDb {
             'timeregistered' => [ 'label' => t('simplestats.table.column.timeregistered'), 'type' => 'date', 'sortable' => true,   'width' => '15%', 'search'=>false],//, 'dateInputFormat'=>'yyyy-MM-dd HH:mm', 'dateOutputFormat'=>'d MMMM yyyy HH:mm'],
         ];
         $rows = [];
-        $result = self::database()->query('SELECT `visitedpages`, `osfamily`, `devicetype`, `browserengine`, `timeregistered` FROM `pagevisitors` LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $result = self::database()->query('SELECT `visitedpages`, `osfamily`, `devicetype`, `browserengine`, `timeregistered` FROM `pagevisitors` LIMIT 0,'.self::getDatabaseQueryLimit());
         if($result){
             // Format rows
             $rows = $result->toArray();
@@ -211,7 +211,7 @@ class Stats extends SimpleStatsDb {
             'data' => [],
         ];
         $allDevicesLabels = [];
-        $allDevicesResult = self::database()->query('SELECT `device`, SUM(`hits`) AS `hits` FROM `devices`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `device` ORDER BY `device` DESC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $allDevicesResult = self::database()->query('SELECT `device`, SUM(`hits`) AS `hits` FROM `devices`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `device` ORDER BY `device` DESC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($allDevicesResult){
             // parse sql result, line by line
             foreach($allDevicesResult as $device){
@@ -233,7 +233,7 @@ class Stats extends SimpleStatsDb {
         $allSystemsLabels = [];
         if( true === option('daandelange.simplestats.panel.hideBots', false) )
             $hideBotsQueryPart = ' AND `system` != "bot"';
-        $allSystemsResult = self::database()->query('SELECT `system`, SUM(`hits`) AS `hits` FROM `systems`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `system` ORDER BY `system` DESC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $allSystemsResult = self::database()->query('SELECT `system`, SUM(`hits`) AS `hits` FROM `systems`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `system` ORDER BY `system` DESC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($allSystemsResult){
             // parse sql result, line by line
             foreach($allSystemsResult as $system){
@@ -255,7 +255,7 @@ class Stats extends SimpleStatsDb {
         $allEnginesLabels = [];
         if( true === option('daandelange.simplestats.panel.hideBots', false) )
             $hideBotsQueryPart = ' AND `engine` != "bot"';
-        $allEnginesResult = self::database()->query('SELECT `engine`, SUM(`hits`) AS `hits` FROM `engines`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `engine` ORDER BY `engine` DESC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $allEnginesResult = self::database()->query('SELECT `engine`, SUM(`hits`) AS `hits` FROM `engines`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `engine` ORDER BY `engine` DESC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($allEnginesResult){
             // parse sql result, line by line
             foreach($allEnginesResult as $engine){
@@ -274,7 +274,7 @@ class Stats extends SimpleStatsDb {
         $chartPeriodLabels = array_values($selectedPeriods);
         if( true === option('daandelange.simplestats.panel.hideBots', false) )
             $hideBotsQueryPart = ' AND `device` != "server"';
-        $devicesOverTime = self::database()->query('SELECT `device`, SUM(`hits`) AS `hits`, `monthyear` FROM `devices`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `device`, `monthyear` ORDER BY `monthyear` ASC, `device` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $devicesOverTime = self::database()->query('SELECT `device`, SUM(`hits`) AS `hits`, `monthyear` FROM `devices`'.$whereQuery.$hideBotsQueryPart.' GROUP BY `device`, `monthyear` ORDER BY `monthyear` ASC, `device` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($devicesOverTime){
             $devicePeriods=[];
             foreach($devicesOverTime as $device){
@@ -374,7 +374,7 @@ class Stats extends SimpleStatsDb {
         ];
         // $referersByDomainData = [];
         $referersByDomainLabels=[];
-        $globalStats = self::database()->query('SELECT `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, MIN(`monthyear`) AS `firstseen`, MAX(`monthyear`) AS `lastseen`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers`'.$whereQuery.' )'.$whereQuery.' GROUP BY `domain` ORDER BY `domain` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $globalStats = self::database()->query('SELECT `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, MIN(`monthyear`) AS `firstseen`, MAX(`monthyear`) AS `lastseen`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers`'.$whereQuery.' )'.$whereQuery.' GROUP BY `domain` ORDER BY `domain` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($globalStats){
             foreach($globalStats as $referer){
                 $key = Str::slug($referer->domain);//intval($referer->monthyear,10);
@@ -398,7 +398,7 @@ class Stats extends SimpleStatsDb {
             'data' => [],
         ];
         // Todo: this query is almost the same as above, do we need to run it twice ?
-        $mediumStats = self::database()->query('SELECT `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, MIN(`monthyear`) AS `firstseen`, MAX(`monthyear`) AS `lastseen`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers` '.$whereQuery.') '.$whereQuery.' GROUP BY `medium` ORDER BY `medium` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $mediumStats = self::database()->query('SELECT `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, MIN(`monthyear`) AS `firstseen`, MAX(`monthyear`) AS `lastseen`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers` '.$whereQuery.') '.$whereQuery.' GROUP BY `medium` ORDER BY `medium` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($mediumStats){
             foreach($mediumStats as $medium){
                 $key = Str::slug($medium->domain);
@@ -418,8 +418,8 @@ class Stats extends SimpleStatsDb {
 
         // Mediums over time
         $referersByMediumOverTimeData=[];
-        //dump('SELECT  `domain`, `medium`, SUM(`hits`) AS `hits`, `monthyear` FROM `referers`'.$whereQuery.' GROUP BY `medium`, `monthyear` ORDER BY `monthyear` ASC, `medium` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);die();
-        $mediumStatsOverTime = self::database()->query('SELECT  `domain`, `medium`, SUM(`hits`) AS `hits`, `monthyear` FROM `referers`'.$whereQuery.' GROUP BY `medium`, `monthyear` ORDER BY `medium` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        //dump('SELECT  `domain`, `medium`, SUM(`hits`) AS `hits`, `monthyear` FROM `referers`'.$whereQuery.' GROUP BY `medium`, `monthyear` ORDER BY `monthyear` ASC, `medium` ASC LIMIT 0,'.self::getDatabaseQueryLimit());die();
+        $mediumStatsOverTime = self::database()->query('SELECT  `domain`, `medium`, SUM(`hits`) AS `hits`, `monthyear` FROM `referers`'.$whereQuery.' GROUP BY `medium`, `monthyear` ORDER BY `medium` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($mediumStatsOverTime){
 
             foreach($mediumStatsOverTime as $medium){
@@ -451,7 +451,7 @@ class Stats extends SimpleStatsDb {
         // Recent stats
         //$referersByDomainRecentData=[];
         // $todayPeriod = getPeriodFromTime();
-        // $domainRecentStats = self::database()->query('SELECT `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, `monthyear`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers` WHERE `monthyear`='.$todayPeriod.' ) WHERE `monthyear` = '.$todayPeriod.' GROUP BY `domain` ORDER BY `medium` ASC, `domain` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        // $domainRecentStats = self::database()->query('SELECT `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, `monthyear`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers` WHERE `monthyear`='.$todayPeriod.' ) WHERE `monthyear` = '.$todayPeriod.' GROUP BY `domain` ORDER BY `medium` ASC, `domain` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         // if($domainRecentStats){
         //     foreach($domainRecentStats as $referer){
         //         $referersByDomainRecentData[]   = [$referer->domain, $referer->hits];
@@ -471,7 +471,7 @@ class Stats extends SimpleStatsDb {
             'timefrom'    => [ 'label'=>t('simplestats.table.column.firstseen'),  'type'=>'date',       'sortable'=>true, 'search'=>false, 'width'=>'15%' ], //, 'dateInputFormat'=>'yyyy-MM-dd', 'dateOutputFormat'=>'MMM yyyy'], // todo: Date display should be customized to custom timespans
         ];
         $referersTableData = [];
-        $AllDomainStats = self::database()->query('SELECT `id`, `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, MIN(`monthyear`) AS `timefrom`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers` '.$whereQuery.' ) '.$whereQuery.' GROUP BY `domain` ORDER BY `medium` ASC, `domain` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $AllDomainStats = self::database()->query('SELECT `id`, `referer`, `domain`, `medium`, SUM(`hits`) AS `hits`, MIN(`monthyear`) AS `timefrom`, `totalHits` FROM `referers` JOIN ( SELECT SUM(`hits`) AS `totalHits` FROM `referers` '.$whereQuery.' ) '.$whereQuery.' GROUP BY `domain` ORDER BY `medium` ASC, `domain` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($AllDomainStats){
 
             // Get max for calc
@@ -587,7 +587,7 @@ class Stats extends SimpleStatsDb {
             }
         }
 
-        $visitedPages = self::database()->query('SELECT `uid`, MIN(`monthyear`) AS `firstvisited`, MAX(`monthyear`) AS `lastvisited`, SUM(`hits`) AS `hits` '.$langQuery.' FROM `pagevisits`'.$whereQuery.' GROUP BY `uid` ORDER BY `uid` ASC, `monthyear` DESC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $visitedPages = self::database()->query('SELECT `uid`, MIN(`monthyear`) AS `firstvisited`, MAX(`monthyear`) AS `lastvisited`, SUM(`hits`) AS `hits` '.$langQuery.' FROM `pagevisits`'.$whereQuery.' GROUP BY `uid` ORDER BY `uid` ASC, `monthyear` DESC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($visitedPages){
 
             // Get max for calc
@@ -644,7 +644,7 @@ class Stats extends SimpleStatsDb {
         else Logger::LogWarning("pageStats(visitedPages) : db error =".self::database()->lastError()->getMessage() );
 
         // Compute visits over time (monthly)
-        $visitsOverTime = self::database()->query('SELECT `monthyear`, SUM(`hits`) AS `hits` FROM `pagevisits`'.$whereQuery.' GROUP BY `monthyear` ORDER BY `monthyear` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $visitsOverTime = self::database()->query('SELECT `monthyear`, SUM(`hits`) AS `hits` FROM `pagevisits`'.$whereQuery.' GROUP BY `monthyear` ORDER BY `monthyear` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($visitsOverTime){
             foreach($visitsOverTime as $timeFrame){
                 $key = intval($timeFrame->monthyear,10);
@@ -657,7 +657,7 @@ class Stats extends SimpleStatsDb {
         // Get pages over time
         // Todo: Add total and remove visitsOverTimeData, see https://stackoverflow.com/a/39374290/58565
         $pageVisitsOverTimeData=[];
-        $pageVisitsOverTime = self::database()->query('SELECT `uid`, SUM(`hits`) AS `hits`, `monthyear` FROM `pagevisits`'.$whereQuery.' GROUP BY `UID`, `monthyear` ORDER BY `monthyear` ASC, `uid` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $pageVisitsOverTime = self::database()->query('SELECT `uid`, SUM(`hits`) AS `hits`, `monthyear` FROM `pagevisits`'.$whereQuery.' GROUP BY `UID`, `monthyear` ORDER BY `monthyear` ASC, `uid` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
         if($pageVisitsOverTime){
             //$pageTimeframes=[];
             foreach($pageVisitsOverTime as $page){
@@ -722,7 +722,7 @@ class Stats extends SimpleStatsDb {
             }
 
             // Compute $languagesOverTime and $globalLanguagesData
-            $languagesOverTimeQ = self::database()->query('SELECT `monthyear` '.$queryLangs.' FROM `pagevisits`'.$whereQuery.' GROUP BY `monthyear` ORDER BY `monthyear` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+            $languagesOverTimeQ = self::database()->query('SELECT `monthyear` '.$queryLangs.' FROM `pagevisits`'.$whereQuery.' GROUP BY `monthyear` ORDER BY `monthyear` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
             if($languagesOverTimeQ){
                 foreach($languagesOverTimeQ as $timeFrame){
                     $langsPeriod = intval($timeFrame->monthyear, 10);
@@ -788,7 +788,7 @@ class Stats extends SimpleStatsDb {
 
         // Get visitors older then 1 day
         $yesterday = $time - option('daandelange.simplestats.tracking.uniqueSeconds', 24*60*60);
-        $visitors = self::database()->query('SELECT `userunique`, `visitedpages`, `osfamily`, `devicetype`, `browserengine`, `timeregistered` FROM `pagevisitors` WHERE `timeregistered` <= '.$yesterday.' ORDER BY `timeregistered` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+        $visitors = self::database()->query('SELECT `userunique`, `visitedpages`, `osfamily`, `devicetype`, `browserengine`, `timeregistered` FROM `pagevisitors` WHERE `timeregistered` <= '.$yesterday.' ORDER BY `timeregistered` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
 
         // Todo: this code could be refactored to use $timeFrame
         if($visitors){
@@ -951,7 +951,7 @@ class Stats extends SimpleStatsDb {
                 // Loop dates
                 foreach( $newPageVisits as $pagePeriod => $monthlyPageVisits ){
 
-                    $existingPages = self::database()->query('SELECT `id`, `uid`, `hits`, '.$queryLangs.' FROM `pagevisits` WHERE `monthyear` = '.$pagePeriod.' LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+                    $existingPages = self::database()->query('SELECT `id`, `uid`, `hits`, '.$queryLangs.' FROM `pagevisits` WHERE `monthyear` = '.$pagePeriod.' LIMIT 0,'.self::getDatabaseQueryLimit());
 
                     // Query ok ?
                     if($existingPages){
@@ -1050,7 +1050,7 @@ class Stats extends SimpleStatsDb {
                 // Loop Periods
                 foreach( $newDevices as $devicesPeriod => $monthlyDevices ){
                     // Query existing db
-                    $existingDevices = self::database()->query('SELECT `id`, `device`, `hits` FROM `devices` WHERE `monthyear` = '.$devicesPeriod .' LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+                    $existingDevices = self::database()->query('SELECT `id`, `device`, `hits` FROM `devices` WHERE `monthyear` = '.$devicesPeriod .' LIMIT 0,'.self::getDatabaseQueryLimit());
 
                     if($existingDevices){
                         $existingDevicesA = $existingDevices->toArray();
@@ -1090,7 +1090,7 @@ class Stats extends SimpleStatsDb {
                 // Loop Periods
                 foreach( $newSystems as $systemsPeriod => $monthlySystems ){
                     // Query existing db
-                    $existingSystems = self::database()->query('SELECT `id`, `system`, `hits` FROM `systems` WHERE `monthyear` = '.$systemsPeriod .' LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+                    $existingSystems = self::database()->query('SELECT `id`, `system`, `hits` FROM `systems` WHERE `monthyear` = '.$systemsPeriod .' LIMIT 0,'.self::getDatabaseQueryLimit());
 
                     if($existingSystems){
                         $existingSystemsA = $existingSystems->toArray();
@@ -1131,7 +1131,7 @@ class Stats extends SimpleStatsDb {
                 // Loop Periods
                 foreach( $newEngines as $enginesPeriod => $monthlyEngines ){
                     // Query existing db
-                    $existingEngines = self::database()->query('SELECT `id`, `engine`, `hits` FROM `engines` WHERE `monthyear` = '.$enginesPeriod .' LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+                    $existingEngines = self::database()->query('SELECT `id`, `engine`, `hits` FROM `engines` WHERE `monthyear` = '.$enginesPeriod .' LIMIT 0,'.self::getDatabaseQueryLimit());
 
                     if($existingEngines){
                         $existingEnginesA = $existingEngines->toArray();
@@ -1294,7 +1294,7 @@ class Stats extends SimpleStatsDb {
             ];
 
 
-            $pageVisitsOverTime = self::database()->query('SELECT `uid`, `monthyear`, `hits` '.$langQuery.' FROM `pagevisits` WHERE `uid` = "'.$page.'"'.$whereQuery.' ORDER BY `monthyear` ASC LIMIT 0,'.SIMPLESTATS_DUMMY_DB_LIMIT);
+            $pageVisitsOverTime = self::database()->query('SELECT `uid`, `monthyear`, `hits` '.$langQuery.' FROM `pagevisits` WHERE `uid` = "'.$page.'"'.$whereQuery.' ORDER BY `monthyear` ASC LIMIT 0,'.self::getDatabaseQueryLimit());
             if($pageVisitsOverTime){
                 // Loop periods
                 $prevPeriod = null;
