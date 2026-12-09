@@ -266,7 +266,7 @@ class SimpleStatsDb
                         // Compose missing langs
                         if( !kirby()->multilang() ){
                             // Tocheck: should be default lang ?
-                            if( array_key_exists('hits_en', $langs) ){
+                            if( !array_key_exists('hits_en', $langs) ){
                                 $missingLangs[]='en';
                             }
                         }
