@@ -148,7 +148,6 @@ export default {
 
         borderColor: '#1f1f1f',
         borderWidth: 1,
-        height: this.height,
         maintainAspectRatio: false,
 
         datasets: {
@@ -176,6 +175,10 @@ export default {
         }
       });
 
+      if (this.type === 'Pie' && !options.radius) {
+        options.radius = '90%';
+      }
+
       if (this.fill) {
         options.fill = true,
         options.backgroundColor = this.chartColor;
@@ -183,7 +186,7 @@ export default {
 
       if (this.xTimeAxis) {
         options.scales = options.scales || {};
-        options.scales.xAxis = {
+        options.scales.x = {
           type: 'time',
           time: {
             unit: 'month',
@@ -208,8 +211,8 @@ export default {
 
       if (this.yVisitsAxis) {
         options.scales = options.scales || {};
-        options.scales.yAxis = {
-          ...(options.scales.yAxis || {}),
+        options.scales.y = {
+          ...(options.scales.y || {}),
           beginAtZero: true,
           title: {
             display: true,
@@ -223,8 +226,8 @@ export default {
 
       if (this.stacked) {
         options.scales = options.scales || {};
-        options.scales.yAxis = options.scales.yAxis || {};
-        options.scales.yAxis.stacked = true;
+        options.scales.y = options.scales.y || {};
+        options.scales.y.stacked = true;
       }
 
       if (this.showLegend === false) {

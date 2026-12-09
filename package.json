@@ -11,8 +11,8 @@
     "kirbyuse": "^2.0.0"
   },
   "dependencies": {
-    "chart.js": "^3.9.1",
+    "chart.js": "^4.6.3",
     "chartjs-adapter-date-fns": "^3.0.0",
-    "vue-chartjs": "^4.1.2"
+    "vue-chartjs": "^5.3.7"
   }
 }

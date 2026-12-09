@@ -17,15 +17,18 @@
     </template>
 
     <!-- Chart -->
-    <component
+    <div
       v-if="hasData"
-      :is="type + 'Chart'"
-      :chart-data="fullChartData"
-      :chart-options="fullChartOptions"
-      :height="height"
-      ref="chart"
       class="k-simplestats-chart-wrapper"
-    />
+      :style="{ height: chartContainerHeight }"
+    >
+      <component
+        :is="type + 'Chart'"
+        :data="fullChartData"
+        :options="fullChartOptions"
+        ref="chart"
+      />
+    </div>
 
     <!-- Empty state -->
     <k-empty
@@ -33,7 +36,7 @@
       :icon="isLoading?'loader':'chart'"
       layout="cards"
       :text="emptyText"
-      :style="{ height: emptyHeight }"
+      :style="{ height: chartContainerHeight }"
     />
   </k-section>
 </template>
@@ -94,7 +97,7 @@ export default {
         : this.$t('simplestats.chart.nodatatimeframe');
     },
 
-    emptyHeight() {
+    chartContainerHeight() {
       const spacing = this.type === 'Pie' ? '--spacing-10' : '--spacing-8';
       return `calc(${this.height}px + var(${spacing}))`;
     },
@@ -110,6 +113,8 @@ export default {
 
 <style>
 .k-simplestats-chart .k-simplestats-chart-wrapper {
+  position: relative;
+  box-sizing: border-box;
   background-color: var(--table-color-back);
   padding: var(--spacing-4) var(--spacing-3);
   box-shadow: var(--shadow);
