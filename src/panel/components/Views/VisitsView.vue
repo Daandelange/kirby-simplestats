@@ -10,6 +10,7 @@
         :label="$t('simplestats.visits.visitsovertime')"
         :chart-data="charts.visitsOverTime.data"
         :chart-labels="charts.visitsOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.visits')"
         :x-time-axis="true"
@@ -26,6 +27,7 @@
         :label="$t('simplestats.visits.pagevisitsovertime')"
         :chart-data="sortedPageVisitsOverTime"
         :chart-labels="charts.pageVisitsOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.visits')"
         :stacked="true"
@@ -44,6 +46,7 @@
         :label="$t('simplestats.visits.languagesovertime')"
         :chart-data="charts.languagesOverTime.data"
         :chart-labels="charts.languagesOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.visits')"
         :stacked="true"
@@ -62,6 +65,7 @@
         :label="$t('simplestats.visits.globallanguages')"
         :chart-data="charts.globalLanguages.data"
         :chart-labels="charts.globalLanguages.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>

@@ -9,6 +9,7 @@
         :label="$t('simplestats.referers.referersbymedium')"
         :chart-data="charts.byMedium.data"
         :chart-labels="charts.byMedium.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>
@@ -22,6 +23,7 @@
         :label="$t('simplestats.referers.referersbydomain')"
         :chart-data="charts.byDomain.data"
         :chart-labels="charts.byDomain.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>
@@ -35,6 +37,7 @@
         :label="$t('simplestats.referers.referersovertime')"
         :chart-data="charts.byMediumOverTime.data"
         :chart-labels="charts.byMediumOverTime.labels"
+        :is-loading="isLoading"
         :y-title="$t('simplestats.chart.hitspermedium')"
         :stacked="true"
         :auto-colorize="true"

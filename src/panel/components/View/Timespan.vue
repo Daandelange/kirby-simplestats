@@ -1,5 +1,5 @@
 <template>
-  <k-button-group layout="collapsed">
+  <k-button-group>
     <!-- From Picker -->
     <k-button
       :dropdown="true"

@@ -33,7 +33,7 @@
     <!-- Empty state -->
     <k-empty
       v-else
-      :icon="isLoading?'loader':'chart'"
+      :icon="isLoading ? 'loader' : 'chart'"
       layout="cards"
       :text="emptyText"
       :style="{ height: chartContainerHeight }"
@@ -68,6 +68,10 @@ export default {
       type: Object,
       default: () => ({})
     },
+    isLoading: {
+      type: Boolean,
+      default: false
+    },
     download: {
       type: [String, Boolean],
       default: false
@@ -92,6 +96,8 @@ export default {
     },
 
     emptyText() {
+      if (this.isLoading) return this.$t('simplestats.chart.loading');
+
       return this.chartData.length === 0
         ? this.$t('simplestats.chart.empty')
         : this.$t('simplestats.chart.nodatatimeframe');
