@@ -153,17 +153,17 @@
   "simplestats.chart.nodatatimeframe": "There is no data for the selected time range.",
 
 
-  "simplestats.timeframe.daily.name": "Daily",
-  "simplestats.timeframe.daily.singular": "day",
-  "simplestats.timeframe.daily.plural": "days",
-  "simplestats.timeframe.week.name": "Weekly",
-  "simplestats.timeframe.week.singular": "week",
-  "simplestats.timeframe.week.plural": "weeks",
-  "simplestats.timeframe.month.name": "Monthly",
-  "simplestats.timeframe.month.singular": "month",
-  "simplestats.timeframe.month.plural": "months",
   "simplestats.timeframe.date.to": "To",
   "simplestats.timeframe.date.from": "From",
+  "simplestats.timeframe.daily.label": "Daily",
+  "simplestats.timeframe.daily.singular": "day",
+  "simplestats.timeframe.daily.plural": "days",
+  "simplestats.timeframe.weekly.label": "Weekly",
+  "simplestats.timeframe.weekly.singular": "week",
+  "simplestats.timeframe.weekly.plural": "weeks",
+  "simplestats.timeframe.monthly.label": "Monthly",
+  "simplestats.timeframe.monthly.singular": "month",
+  "simplestats.timeframe.monthly.plural": "months",
 
 
   "simplestats.table.empty": "No data yet!",

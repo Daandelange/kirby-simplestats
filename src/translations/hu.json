@@ -152,17 +152,18 @@
   "simplestats.chart.devicehistory": "Látogatások eszközönként",
   "simplestats.chart.nodatatimeframe": "Nincs adat a kiválasztott időtartományban.",
 
-  "simplestats.timeframe.daily.name": "Napi”",
-  "simplestats.timeframe.daily.singular": "nap”",
-  "simplestats.timeframe.daily.plural": "napok",
-  "simplestats.timeframe.week.name": "Heti",
-  "simplestats.timeframe.week.singular": "hét",
-  "simplestats.timeframe.week.plural": "hét",
-  "simplestats.timeframe.month.name": "Havi",
-  "simplestats.timeframe.month.singular": "hónap",
-  "simplestats.timeframe.month.plural": "hónap",
+
   "simplestats.timeframe.date.to": "Eddig:",
   "simplestats.timeframe.date.from": "Ettől:",
+  "simplestats.timeframe.daily.label": "Napi”",
+  "simplestats.timeframe.daily.singular": "nap”",
+  "simplestats.timeframe.daily.plural": "napok",
+  "simplestats.timeframe.weekly.label": "Heti",
+  "simplestats.timeframe.weekly.singular": "hét",
+  "simplestats.timeframe.weekly.plural": "hét",
+  "simplestats.timeframe.monthly.label": "Havi",
+  "simplestats.timeframe.monthly.singular": "hónap",
+  "simplestats.timeframe.monthly.plural": "hónap",
 
 
   "simplestats.table.empty": "Nincs még adat",
