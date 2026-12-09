@@ -178,7 +178,8 @@ export default {
     onRowClick(eventData){
       // Open the drawer if oo
       if(eventData?.row?.uid){
-        this.openDrawer(eventData.rowIndex);
+        const rowIndex = this.table.rows.findIndex(row => row.uid === eventData.row.uid);
+        if (rowIndex !== -1) this.openDrawer(rowIndex);
       }
     },
     onNext(){
