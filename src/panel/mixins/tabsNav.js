@@ -45,10 +45,14 @@ export default {
       url.search = this.timespanSearch;
       url.searchParams.delete("tab");
 
-      return this.tabs.map(tab => ({
-        ...tab,
-        link: `/${route}/${tab.name}${url.search}${url.hash}`
-      }));
+      return this.tabs.map(tab => {
+        const search = tab.name === "information" ? "" : url.search;
+
+        return {
+          ...tab,
+          link: `/${route}/${tab.name}${search}${url.hash}`
+        };
+      });
     }
   },
 
