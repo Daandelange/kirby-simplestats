@@ -18,7 +18,7 @@
     ],
     "require": {
         "php": ">=8.3.0",
-        "whichbrowser/parser": "^2.1",
+        "whichbrowser/parser": "^2.2",
         "simplestats/referer-parser": "^1.1",
         "getkirby/composer-installer": "^1.1"
     },
