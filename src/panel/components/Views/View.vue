@@ -16,6 +16,7 @@
           :time-period="timePeriod"
           :time-format="timeFormat"
           :initial-view-periods="initialViewPeriods"
+          @change="updateTimespanSearch"
         />
       </template>
     </k-header>
@@ -95,9 +96,14 @@ export default {
 
   data() {
     return {
-      //dismissDisclaimer : false,
-      //isLoading : false
+      timespanSearch: window.location.search
     };
+  },
+
+  methods: {
+    updateTimespanSearch() {
+      this.timespanSearch = window.location.search;
+    }
   },
 
   computed: {

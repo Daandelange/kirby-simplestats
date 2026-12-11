@@ -71,7 +71,15 @@ export default {
   },
 
   mounted() {
-    this.reset();
+    const range = this.queryRange();
+
+    if (range) {
+      this.dateFrom = range.from;
+      this.dateTo = range.to;
+      this.update();
+    } else {
+      this.reset();
+    }
   },
 
   computed: {
@@ -102,16 +110,36 @@ export default {
   },
 
   methods: {
-    reset() {
+    defaultRange() {
       const lastIndex = this.dateChoices.length - 1;
-
-      this.dateFrom = this.dateChoices[0];
-      this.dateTo = this.dateChoices[lastIndex];
+      let from = this.dateChoices[0];
+      const to = this.dateChoices[lastIndex];
 
       if (this.initialViewPeriods > 0) {
-        this.dateFrom =
+        from =
           this.dateChoices[Math.max(0, lastIndex - this.initialViewPeriods)];
       }
+
+      return { from, to };
+    },
+
+    queryRange() {
+      const url = new URL(window.location.href);
+      const from = url.searchParams.get("from");
+      const to = url.searchParams.get("to");
+      const fromIndex = this.dateChoices.indexOf(from);
+      const toIndex = this.dateChoices.indexOf(to);
+
+      if (fromIndex < 0 || toIndex < 0 || fromIndex > toIndex) return null;
+
+      return { from, to };
+    },
+
+    reset() {
+      const { from, to } = this.defaultRange();
+      this.dateFrom = from;
+      this.dateTo = to;
+      this.update();
     },
 
     formatDateLabel(date) {
@@ -151,10 +179,30 @@ export default {
     },
 
     update() {
+      this.updateUrl();
       this.$emit('change', {
         from: this.dateFrom,
         to: this.dateTo
       });
+    },
+
+    updateUrl() {
+      const url = new URL(window.location.href);
+      const { from, to } = this.defaultRange();
+
+      if (
+        !this.dateFrom ||
+        !this.dateTo ||
+        (this.dateFrom === from && this.dateTo === to)
+      ) {
+        url.searchParams.delete("from");
+        url.searchParams.delete("to");
+      } else {
+        url.searchParams.set("from", this.dateFrom);
+        url.searchParams.set("to", this.dateTo);
+      }
+
+      window.history.replaceState(window.history.state, "", url);
     }
   }
 };

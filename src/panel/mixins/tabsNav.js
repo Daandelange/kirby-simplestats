@@ -41,17 +41,14 @@ export default {
     tabsWithLinks() {
       const panel = usePanel();
       const route = panel.view.id;
+      const url = new URL(window.location.href);
+      url.search = this.timespanSearch;
+      url.searchParams.delete("tab");
 
-      return this.tabs.map(tab => {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("tab");
-
-        return {
-          ...tab,
-          link: `/${route}/${tab.name}${url.search}${url.hash}`,
-          click: () => this.selectTab(tab.name)
-        };
-      });
+      return this.tabs.map(tab => ({
+        ...tab,
+        link: `/${route}/${tab.name}${url.search}${url.hash}`
+      }));
     }
   },
 
