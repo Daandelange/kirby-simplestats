@@ -12,6 +12,7 @@
           :label="$t('simplestats.info.visitors.label')"
           :rows="rows"
           :columns="columns"
+          :is-loading="isLoading"
         />
 
         <br />

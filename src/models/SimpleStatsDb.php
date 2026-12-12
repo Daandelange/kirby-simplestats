@@ -77,6 +77,7 @@ function getNumPeriodsFromDates(int $from, int $to) : int {
 class SimpleStatsDb
 {
     private static $database = null; // Db singleton
+    private static ?int $databaseQueryLimit = null;
 
     // Db version needed for this script
     const engineDbVersion = 3;
@@ -91,9 +92,51 @@ class SimpleStatsDb
 
     protected static function database(): Database {
         if(self::$database == null){
-            self::createDBInstance();
+            $missingSqliteRequirements = self::getMissingSqliteRequirements();
+            if ($missingSqliteRequirements !== []) {
+                $message = 'SimpleStats requires SQLite support. Enable '.implode(' and ', $missingSqliteRequirements).' for the PHP runtime serving Kirby.';
+                Logger::logWarning($message);
+                throw new \RuntimeException($message);
+            }
+
+            if (self::createDBInstance() === false || self::$database === null) {
+                throw new \RuntimeException('Unable to initialize the SimpleStats database. Check the server logs and database file permissions.');
+            }
         }
         return self::$database;
+    }
+
+    public static function getMissingSqliteRequirements(): array {
+        $missingSqliteRequirements = [];
+
+        if (
+            !extension_loaded('pdo_sqlite') ||
+            !class_exists(\PDO::class) ||
+            !in_array('sqlite', \PDO::getAvailableDrivers(), true)
+        ) {
+            $missingSqliteRequirements[] = 'pdo_sqlite';
+        }
+
+        if (!extension_loaded('sqlite3') || !class_exists(SQLite3::class)) {
+            $missingSqliteRequirements[] = 'sqlite3';
+        }
+
+        return $missingSqliteRequirements;
+    }
+
+    protected static function getDatabaseQueryLimit(): int {
+        if (self::$databaseQueryLimit !== null) {
+            return self::$databaseQueryLimit;
+        }
+
+        $default = 1000000;
+        $limit = option('daandelange.simplestats.tracking.databaseQueryLimit', $default);
+        if ((is_int($limit) || (is_string($limit) && ctype_digit($limit))) && (int)$limit > 0) {
+            return self::$databaseQueryLimit = (int)$limit;
+        }
+
+        Logger::LogWarning('Invalid tracking.databaseQueryLimit option; expected a positive integer. Using '.$default.'.');
+        return self::$databaseQueryLimit = $default;
     }
 
     private static function createDBInstance() : bool {
@@ -266,7 +309,7 @@ class SimpleStatsDb
                         // Compose missing langs
                         if( !kirby()->multilang() ){
                             // Tocheck: should be default lang ?
-                            if( array_key_exists('hits_en', $langs) ){
+                            if( !array_key_exists('hits_en', $langs) ){
                                 $missingLangs[]='en';
                             }
                         }
@@ -382,7 +425,7 @@ class SimpleStatsDb
                                     }
                                 }
                                 // Select duplicates
-                            	$selectDuplicates = 'SELECT min(`id`) as "idtokeep", `uid`, COUNT(`id`)  as "numentries", `monthyear`, '.$hitsQueryPart.' FROM `pagevisits` GROUP BY  `uid`, `monthyear` HAVING COUNT(`id`) > 1 LIMIT '.SIMPLESTATS_DUMMY_DB_LIMIT.';';
+                                $selectDuplicates = 'SELECT min(`id`) as "idtokeep", `uid`, COUNT(`id`)  as "numentries", `monthyear`, '.$hitsQueryPart.' FROM `pagevisits` GROUP BY  `uid`, `monthyear` HAVING COUNT(`id`) > 1 LIMIT '.self::getDatabaseQueryLimit().';';
 
                             	// For each duplicate, merge hits and only keep the one with the lowest ID.
                             	if($duplicatesResult = $db->query($selectDuplicates)){

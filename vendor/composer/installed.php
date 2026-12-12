@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'daandelange/simplestats',
-        'pretty_version' => '1.0.0-alpha.10',
-        'version' => '1.0.0.0-alpha10',
+        'pretty_version' => '2.0.0',
+        'version' => '2.0.0.0',
         'reference' => null,
         'type' => 'kirby-plugin',
         'install_path' => __DIR__ . '/../../',
@@ -11,8 +11,8 @@
     ),
     'versions' => array(
         'daandelange/simplestats' => array(
-            'pretty_version' => '1.0.0-alpha.10',
-            'version' => '1.0.0.0-alpha10',
+            'pretty_version' => '2.0.0',
+            'version' => '2.0.0.0',
             'reference' => null,
             'type' => 'kirby-plugin',
             'install_path' => __DIR__ . '/../../',
@@ -53,9 +53,9 @@
             ),
         ),
         'whichbrowser/parser' => array(
-            'pretty_version' => 'v2.1.8',
-            'version' => '2.1.8.0',
-            'reference' => '581d614d686bfbec3529ad60562a5213ac5d8d72',
+            'pretty_version' => 'v2.2.0',
+            'version' => '2.2.0.0',
+            'reference' => 'bd5e538391b1fb12949d765208d76992f29b9b4a',
             'type' => 'library',
             'install_path' => __DIR__ . '/../whichbrowser/parser',
             'aliases' => array(),

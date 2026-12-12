@@ -15,9 +15,6 @@ namespace daandelange\SimpleStats;
 | - Hosting sensitive data: Follow getkirby.com/guides/secure for privacy best practices.
 */
 
-define('SIMPLESTATS_DUMMY_DB_LIMIT', 1000000);
-// Use a large number for big databases. Tip: while upgrading DB, use a huge number for safety.
-
 return [
 
     /*
@@ -45,8 +42,9 @@ return [
         // -----------------------------
         // Database & Time Frame
         // -----------------------------
-        'database'         => SimpleStatsDb::getLogsPath('simplestats.sqlite'),
-        'timeFrameUtility' => new SimpleStatsTimeFrameUtilityMonthly(),
+        'database'          => SimpleStatsDb::getLogsPath('simplestats.sqlite'),
+        'databaseQueryLimit' => 1000000, // Positive maximum rows fetched per query; raise for large/legacy databases.
+        'timeFrameUtility'  => new SimpleStatsTimeFrameUtilityMonthly(),
         // Options: 'daily', weekly', 'monthly', or any SimpleStatsTimeFrameUtility instance
         // WARNING: Changing this requires creating a new database
 

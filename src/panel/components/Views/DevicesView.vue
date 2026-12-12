@@ -9,6 +9,7 @@
         :label="$t('simplestats.devices.visitordevices')"
         :chart-data="charts.devices.data"
         :chart-labels="charts.devices.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>
@@ -22,6 +23,7 @@
         :label="$t('simplestats.devices.browserengines')"
         :chart-data="charts.browsers.data"
         :chart-labels="charts.browsers.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>
@@ -35,6 +37,7 @@
         :label="$t('simplestats.devices.oses')"
         :chart-data="charts.systems.data"
         :chart-labels="charts.systems.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>
@@ -48,6 +51,7 @@
         :label="$t('simplestats.devices.devicehistory')"
         :chart-data="charts.devicesOverTime.data"
         :chart-labels="charts.devicesOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.devicehistory')"
         :stacked="true"
