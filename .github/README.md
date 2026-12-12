@@ -1,59 +1,60 @@
 # SimpleStats
 
-Track page views, referrers and devices on your Kirby website.  
-This plugin provides a simple solution for **self-hosted**, **minimal** and **non-intrusive** visitor analytics.
+**Simple, self-hosted analytics for Kirby CMS.**
 
-![Simplestats Screenshot](k3-SimpleStats.gif)
+Track page views, referrers and visitor devices without relying on third-party analytics services. SimpleStats provides a minimal, non-intrusive way to understand how visitors interact with your website, while keeping your analytics data under your control.
 
+![SimpleStats Preview](simplestats-preview.gif)
 
-### Tracking Features :
+## Features
 
-- **Referrer URLs** to keep track of who links to your website, categorised as either `search`, `social` or `website`.
-- **Device information** (device types, browser engine, OS family; all version-less) for keeping track of how your website is visited.
-- **Page visits**, counting 1 hit per page visit per unique user per language, every 24H.
+### Visitor Tracking
 
+- **Page views:** Count one visit per unique user, per page and language, within a 24-hour period.
+- **Referrers:** Track incoming traffic from search engines, social networks and other websites.
+- **Device information:** Identify device types, browser engines and operating system families without storing version details.
 
-### Data Collection :
+### Data & Analytics
 
-- **Anonymised and processed** according to a daily/weekly/monthly/custom timeframe.
-- **Stored** in a single **.sqlite database** (versatile, easy to backup).
-- **Exposed** through the `Stats` class (for usage in your frontend).
-- **Visualised** in a **panel area** using charts, and a **page section** shows page specific data.
+- **Privacy-conscious:** Anonymised and aggregated analytics, with configurable reporting timeframes.
+- **Self-hosted storage:** All analytics data is stored in a single SQLite database, making it easy to manage and back up.
+- **Flexible API:** Access statistics through the `Stats` class and use them in your own frontend templates.
+- **Visual reports:** Explore your website statistics through an integrated Panel area with interactive charts and page-specific data.
 
+## Compatibility
 
-****
+SimpleStats 2.x is built for **Kirby CMS 6** and requires **PHP 8.3 or later**.
 
+For Kirby 4 and 5 projects, use the maintained 1.x release line.
 
-### Getting Started
+## Getting Started
 
+For installation, configuration, frontend integration, usage examples and development instructions, see the [SETUP.md](SETUP.md) guide.
 
-For installation, configuration, integration, usage, and development see [SETUP.md](SETUP.md).
+## Credits
 
+### Powered by
 
-****
+- [Chart.js](https://www.chartjs.org) for interactive charts. [MIT License](https://github.com/chartjs/Chart.js/blob/master/LICENSE.md)
+- [WhichBrowser/Parser-PHP](https://github.com/WhichBrowser/Parser-PHP) for browser, operating system and device detection. [MIT License](https://github.com/WhichBrowser/Parser-PHP/blob/master/LICENSE)
+- [simplestats/referer-parser](https://packagist.org/packages/simplestats/referer-parser) for referrer parsing. [MIT License](https://packagist.org/packages/simplestats/referer-parser)
+- [Kirby CMS](https://getkirby.com) for the CMS and Panel framework. [License](https://getkirby.com/license)
 
+Built with the help of PNPM, Parcel, Composer and Yarn.
 
-### Credits
+### Alternatives & Similar Projects
 
-#### Powered by
+- [distantnative/retour-for-kirby](https://github.com/distantnative/retour-for-kirby): Manage redirects and track 404 errors from the Panel.
+- [bnomei/kirby-pageviewcounter](https://github.com/bnomei/kirby3-pageviewcounter): Count page hits and track the last visited date on Kirby pages.
+- [sylvainjule/kirby-matomo](https://github.com/sylvainjule/kirby-matomo): A Matomo integration for Kirby.
+- [medienbaecker/kirby-plausibly](https://github.com/medienbaecker/kirby-plausibly): A Plausible integration for Kirby.
+- [felix-rabe/kirby-pure-stats](https://github.com/felix-rabe/kirby-pure-stats): Simple statistics for Kirby.
+- [arnoson/kirby-stats](https://github.com/arnoson/kirby-stats): Simple statistics for Kirby.
 
-- [Chart.js](https://www.chartjs.org) for displaying interactive charts. [[*MIT*](https://github.com/chartjs/Chart.js/blob/master/LICENSE.md)]
-- Package managers and packers : PNPM, Parcel, Composer, Yarn.
-- [Kirby CMS](https://getkirby.com) : Providing the plugin interface [[*licensed software*](https://getkirby.com/license)]
-- [WhichBrowser/Parser-PHP](https://github.com/WhichBrowser/Parser-PHP) : an accurate and performant php user-agent parser.  [*MIT*]
-- [simplestats/referer-parser](https://packagist.org/packages/simplestats/referer-parser) : a performant php refer(r)er parser. [*MIT*]
+### License
 
-#### Alternatives / Similar
+[MIT](./LICENSE.md). Free to use and improve.
 
-- [DistantNative/retour-for-kirby](https://github.com/distantnative/retour-for-kirby) : Manage redirects and track 404s right from the Panel.
-- [Bnomei/PageViewCounter](https://github.com/bnomei/kirby3-pageviewcounter) : Count page hits and last visited date on your Kirby pages.
-- [SylvainJulé/kirby-matomo](https://github.com/sylvainjule/kirby-matomo) : A Matomo wrapper for Kirby 3-4-5.
-- [FabianSperrle/kirby-stats](https://github.com/FabianSperrle/kirby-stats) : Simple stats for Kirby 2.
-- [Arnoson/kirby-stats](https://github.com/arnoson/kirby-stats) : (even more) Simple stats for Kirby 3.
+*For commercial usage, please consider contributing or sponsoring the project.*
 
-#### License
-
-- [MIT](./LICENSE.md) : Free to use, free to improve.  
-  *Note: For commercial usage, please consider contributing or hire someone to do so.*
-
-Copyright 2020-2026 [Daan de Lange](https://github.com/daandelange) and [contributors](https://github.com/Daandelange/kirby-simplestats/graphs/contributors?all=1).
+Copyright 2020–2026 [Daan de Lange](https://github.com/daandelange) and [contributors](https://github.com/Daandelange/kirby-simplestats/graphs/contributors?all=1).
