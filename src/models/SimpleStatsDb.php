@@ -92,9 +92,36 @@ class SimpleStatsDb
 
     protected static function database(): Database {
         if(self::$database == null){
-            self::createDBInstance();
+            $missingSqliteRequirements = self::getMissingSqliteRequirements();
+            if ($missingSqliteRequirements !== []) {
+                $message = 'SimpleStats requires SQLite support. Enable '.implode(' and ', $missingSqliteRequirements).' for the PHP runtime serving Kirby.';
+                Logger::logWarning($message);
+                throw new \RuntimeException($message);
+            }
+
+            if (self::createDBInstance() === false || self::$database === null) {
+                throw new \RuntimeException('Unable to initialize the SimpleStats database. Check the server logs and database file permissions.');
+            }
         }
         return self::$database;
+    }
+
+    public static function getMissingSqliteRequirements(): array {
+        $missingSqliteRequirements = [];
+
+        if (
+            !extension_loaded('pdo_sqlite') ||
+            !class_exists(\PDO::class) ||
+            !in_array('sqlite', \PDO::getAvailableDrivers(), true)
+        ) {
+            $missingSqliteRequirements[] = 'pdo_sqlite';
+        }
+
+        if (!extension_loaded('sqlite3') || !class_exists(SQLite3::class)) {
+            $missingSqliteRequirements[] = 'sqlite3';
+        }
+
+        return $missingSqliteRequirements;
     }
 
     protected static function getDatabaseQueryLimit(): int {
