@@ -23,11 +23,24 @@
     <k-table
       :index="false"
       :columns="columns"
-      :rows="sortedFilteredRows"
+      :rows="paginatedRows"
       :empty="emptyText"
       @header="onHeaderClick"
       @cell="onCellClick"
     />
+
+    <div
+      v-if="sortedFilteredRows.length > pageSize"
+      class="k-simplestats-filter-table-pagination"
+    >
+      <k-pagination
+        :page="page"
+        :total="sortedFilteredRows.length"
+        :limit="pageSize"
+        :details="true"
+        @paginate="page = $event.page"
+      />
+    </div>
   </k-section>
 </template>
 
@@ -47,7 +60,9 @@ export default {
       searchTerm: '',
       showSearch: false,
       sortBy: null,
-      sortAsc: true
+      sortAsc: true,
+      page: 1,
+      pageSize: 20
     };
   },
 
@@ -71,10 +86,23 @@ export default {
     sortedFilteredRows() {
       const filtered = this.filterRows(this.rows);
       return this.sortRows(filtered);
+    },
+
+    paginatedRows() {
+      const start = (this.page - 1) * this.pageSize;
+      return this.sortedFilteredRows.slice(start, start + this.pageSize);
     }
   },
 
   watch: {
+    searchTerm() {
+      this.page = 1;
+    },
+
+    rows() {
+      this.page = 1;
+    },
+
     showSearch(val) {
       if (!val) return;
 
@@ -133,10 +161,12 @@ export default {
       if (this.sortBy !== columnIndex) {
         this.sortBy = columnIndex;
         this.sortAsc = true;
+        this.page = 1;
         return;
       };
 
       this.sortAsc = !this.sortAsc;
+      this.page = 1;
     },
     onCellClick(row, rowIndex){
       this.$emit('row', row, rowIndex);
@@ -148,5 +178,11 @@ export default {
 <style>
 .k-simplestats-filter-table .k-table thead tr th {
   cursor: pointer;
+}
+
+.k-simplestats-filter-table-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-2);
 }
 </style>
