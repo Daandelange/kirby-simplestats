@@ -133,17 +133,17 @@ export default {
       });
     },
 
-    sortRows(rows) {
-      if (!this.sortBy) return rows;
+    sortRows(rows, sortBy = this.sortBy, sortAsc = this.sortAsc) {
+      if (sortBy === null) return rows;
 
-      const { type } = this.columns[this.sortBy];
+      const { type } = this.columns[sortBy];
 
       return [...rows].sort((a, b) => {
-        const valueA = this.normalizeSortValue(a[this.sortBy], type);
-        const valueB = this.normalizeSortValue(b[this.sortBy], type);
+        const valueA = this.normalizeSortValue(a[sortBy], type);
+        const valueB = this.normalizeSortValue(b[sortBy], type);
 
         if (valueA === valueB) return 0;
-        return (valueA > valueB ? 1 : -1) * (this.sortAsc ? 1 : -1);
+        return (valueA > valueB ? 1 : -1) * (sortAsc ? 1 : -1);
       });
     },
 
@@ -152,6 +152,10 @@ export default {
         return Number(value) || 0;
       };
 
+      if (value && typeof value === 'object') {
+        value = value.text ?? value.label ?? '';
+      }
+
       return String(value ?? '').toLowerCase();
     },
 
@@ -159,8 +163,17 @@ export default {
       if (!column.sortable) return;
 
       if (this.sortBy !== columnIndex) {
+        const currentRows = this.sortedFilteredRows;
+        const sortDescendingByDefault = ['number', 'percentage', 'date'].includes(column.type);
+
         this.sortBy = columnIndex;
-        this.sortAsc = true;
+        if (sortDescendingByDefault) {
+          this.sortAsc = false;
+        } else {
+          const ascendingRows = this.sortRows(currentRows, columnIndex, true);
+          // Avoid a no-op first click when the rows are already in ascending order.
+          this.sortAsc = !ascendingRows.every((row, index) => row === currentRows[index]);
+        }
         this.page = 1;
         return;
       };
@@ -168,6 +181,7 @@ export default {
       this.sortAsc = !this.sortAsc;
       this.page = 1;
     },
+
     onCellClick(row, rowIndex){
       this.$emit('row', row, rowIndex);
     },
