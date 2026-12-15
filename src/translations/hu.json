@@ -144,6 +144,7 @@
 
 
   "simplestats.chart.empty": "Nincs még adat",
+  "simplestats.chart.loading": "Betöltés",
   "simplestats.chart.time": "Idő",
   "simplestats.chart.visits": "Látogatások",
   "simplestats.chart.seconds": "másodperc",

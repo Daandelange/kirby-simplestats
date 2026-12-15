@@ -144,6 +144,7 @@
 
 
   "simplestats.chart.empty": "No data yet!",
+  "simplestats.chart.loading": "Loading",
   "simplestats.chart.time": "Time",
   "simplestats.chart.visits": "Visits",
   "simplestats.chart.seconds": "seconds",
