@@ -7,11 +7,11 @@
     "build": "kirbyup src/panel/index.js"
   },
   "devDependencies": {
-    "kirbyup": "^4.0.0",
+    "kirbyup": "^4.0.1",
     "kirbyuse": "^2.0.0"
   },
   "dependencies": {
-    "chart.js": "^4.6.3",
+    "chart.js": "^4.6.4",
     "chartjs-adapter-date-fns": "^3.0.0",
     "vue-chartjs": "^5.3.7"
   }

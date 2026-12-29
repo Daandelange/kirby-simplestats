@@ -159,16 +159,16 @@
         },
         {
             "name": "whichbrowser/parser",
-            "version": "v2.2.0",
+            "version": "v2.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WhichBrowser/Parser-PHP.git",
-                "reference": "bd5e538391b1fb12949d765208d76992f29b9b4a"
+                "reference": "d410d4d6cfeebc828e45277f126704a93e464617"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WhichBrowser/Parser-PHP/zipball/bd5e538391b1fb12949d765208d76992f29b9b4a",
-                "reference": "bd5e538391b1fb12949d765208d76992f29b9b4a",
+                "url": "https://api.github.com/repos/WhichBrowser/Parser-PHP/zipball/d410d4d6cfeebc828e45277f126704a93e464617",
+                "reference": "d410d4d6cfeebc828e45277f126704a93e464617",
                 "shasum": ""
             },
             "require": {
@@ -216,9 +216,9 @@
             ],
             "support": {
                 "issues": "https://github.com/WhichBrowser/Parser-PHP/issues",
-                "source": "https://github.com/WhichBrowser/Parser-PHP/tree/v2.2.0"
+                "source": "https://github.com/WhichBrowser/Parser-PHP/tree/v2.3.2"
             },
-            "time": "2026-12-11T15:33:38+00:00"
+            "time": "2026-12-25T17:55:15+00:00"
         }
     ],
     "packages-dev": [],
