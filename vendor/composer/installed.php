@@ -53,9 +53,9 @@
             ),
         ),
         'whichbrowser/parser' => array(
-            'pretty_version' => 'v2.2.0',
-            'version' => '2.2.0.0',
-            'reference' => 'bd5e538391b1fb12949d765208d76992f29b9b4a',
+            'pretty_version' => 'v2.3.2',
+            'version' => '2.3.2.0',
+            'reference' => 'd410d4d6cfeebc828e45277f126704a93e464617',
             'type' => 'library',
             'install_path' => __DIR__ . '/../whichbrowser/parser',
             'aliases' => array(),
