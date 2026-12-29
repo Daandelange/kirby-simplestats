@@ -2,7 +2,7 @@
     "name": "daandelange/simplestats",
     "description": "Simple visitor analytics for your Kirby website.",
     "type": "kirby-plugin",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "homepage": "https://github.com/Daandelange/kirby-simplestats#readme",
     "authors": [
@@ -34,6 +34,9 @@
         }
     },
     "extra": {
+        "kirby": {
+            "compatible": "^4.0 || ^5.0"
+        },
         "installer-name": "simplestats"
     }
 }
