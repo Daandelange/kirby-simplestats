@@ -7,6 +7,7 @@
       icon="calendar"
       size="sm"
       variant="filled"
+      :disabled="disabled"
       @click="$refs.fromDropdown.toggle()"
     />
     <k-picklist-dropdown
@@ -27,6 +28,7 @@
       icon="calendar"
       size="sm"
       variant="filled"
+      :disabled="disabled"
       @click="$refs.toDropdown.toggle()"
     />
     <k-picklist-dropdown
@@ -45,6 +47,10 @@ import { useLibrary, usePanel } from "kirbyuse";
 
 export default {
   props: {
+    disabled: {
+      type: Boolean,
+      default: false
+    },
     dateChoices: {
       type: Array,
       default: () => []
@@ -104,6 +110,13 @@ export default {
   },
 
   watch: {
+    disabled(value) {
+      if (!value) return;
+
+      this.$refs.fromDropdown?.close();
+      this.$refs.toDropdown?.close();
+    },
+
     viewTimestamp() {
       if (this.isSimpleStatsHome) this.reset();
     }
@@ -164,6 +177,8 @@ export default {
     },
 
     onSelect(which, value) {
+      if (this.disabled) return;
+
       if (!value || this[`date${this.capitalize(which)}`] === value) {
         this.$refs[`${which}Dropdown`]?.close();
         return;

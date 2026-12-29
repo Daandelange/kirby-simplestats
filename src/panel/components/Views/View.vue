@@ -12,6 +12,7 @@
       <template #buttons>
         <k-simplestats-timespan
           ref="timespan"
+          :disabled="tab === 'information'"
           :dateChoices="timeframes"
           :time-period="timePeriod"
           :time-format="timeFormat"
