@@ -47,6 +47,14 @@ export default {
 
   components: { LineChart, BarChart, PieChart },
 
+  mounted() {
+    document.addEventListener('visibilitychange', this.refreshChart);
+  },
+
+  beforeUnmount() {
+    document.removeEventListener('visibilitychange', this.refreshChart);
+  },
+
   props: {
     label: String,
     type: {
@@ -109,6 +117,20 @@ export default {
       const date = new Date();
       const suffix = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
       return String(this.download || 'MyChart.png').replace('.png', `-${suffix}.png`);
+    }
+  },
+
+  methods: {
+    refreshChart() {
+      if (document.visibilityState !== 'visible') return;
+
+      this.$nextTick(() => {
+        const chart = this.$refs.chart?.chart;
+        if (!chart) return;
+
+        chart.resize();
+        chart.update('none');
+      });
     }
   }
 };
