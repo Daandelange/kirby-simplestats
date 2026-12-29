@@ -41,7 +41,7 @@
 </template>
 
 <script>
-import { useLibrary } from "kirbyuse";
+import { useLibrary, usePanel } from "kirbyuse";
 
 export default {
   props: {
@@ -71,17 +71,21 @@ export default {
   },
 
   mounted() {
-    const lastIndex = this.dateChoices.length - 1;
-
-    this.dateFrom = this.dateChoices[0];
-    this.dateTo = this.dateChoices[lastIndex];
-
-    if (this.initialViewPeriods > 0) {
-      this.dateFrom = this.dateChoices[Math.max(0, lastIndex - this.initialViewPeriods)];
-    }
+    this.reset();
   },
 
   computed: {
+    isSimpleStatsHome() {
+      const panel = usePanel();
+      const path = panel.view.path?.split("?")[0].split("/").filter(Boolean).pop();
+
+      return path === panel.view.id;
+    },
+
+    viewTimestamp() {
+      return usePanel().view.timestamp;
+    },
+
     fromOptions() {
       return this.mapOptions(this.dateFrom, this.dateTo, 'from');
     },
@@ -91,7 +95,25 @@ export default {
     }
   },
 
+  watch: {
+    viewTimestamp() {
+      if (this.isSimpleStatsHome) this.reset();
+    }
+  },
+
   methods: {
+    reset() {
+      const lastIndex = this.dateChoices.length - 1;
+
+      this.dateFrom = this.dateChoices[0];
+      this.dateTo = this.dateChoices[lastIndex];
+
+      if (this.initialViewPeriods > 0) {
+        this.dateFrom =
+          this.dateChoices[Math.max(0, lastIndex - this.initialViewPeriods)];
+      }
+    },
+
     formatDateLabel(date) {
       if (!date) return 'Select date';
       const format = this.timeFormat;//this.timePeriod === 'Monthly' ? 'MMM YYYY' : 'MMM YYYY'; // use timeFrameUtility?
