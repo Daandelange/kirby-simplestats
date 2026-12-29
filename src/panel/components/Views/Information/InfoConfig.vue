@@ -11,6 +11,7 @@
         <k-simplestats-info-table
           :label="$t('simplestats.info.config.tracking.label')"
           :rows="trackingRows"
+          :is-loading="isLoading"
         />
 
         <!-- Unsalted Warning -->
@@ -25,6 +26,7 @@
         <k-simplestats-info-table
           :label="$t('simplestats.info.config.logging.label')"
           :rows="loggingRows"
+          :is-loading="isLoading"
         />
       </k-column>
     </k-grid>

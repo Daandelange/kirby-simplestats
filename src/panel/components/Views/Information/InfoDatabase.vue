@@ -11,12 +11,20 @@
         <k-simplestats-info-table
           :label="$t('simplestats.info.database.info.label')"
           :rows="dbInfoRows"
+          :is-loading="isLoading"
         />
       </k-column>
 
       <!-- Database Version History -->
       <k-column width="1/1">
+        <k-empty
+          v-if="isLoading"
+          icon="loader"
+          layout="cards"
+          :text="$t('simplestats.chart.loading')"
+        />
         <k-table
+          v-else
           :label="$t('simplestats.info.database.history.label')"
           :index="false"
           :rows="database.history"
@@ -27,8 +35,15 @@
       <!-- Database Requirements -->
       <k-column width="1/1">
         <k-section :label="$t('simplestats.info.database.rqmts.label')">
+          <k-empty
+            v-if="requirements.isLoading"
+            icon="loader"
+            layout="cards"
+            :text="$t('simplestats.chart.loading')"
+          />
+
           <k-box
-            v-if="requirements.passed"
+            v-else-if="requirements.passed"
             theme="text"
             :text="$t('simplestats.info.database.rqmts.note.positive')"
           />
@@ -45,30 +60,38 @@
       <!-- Database Upgrade -->
       <k-column width="1/1">
         <k-section :label="$t('simplestats.info.database.upgrade.label')">
-          <template v-if="upgrade.required">
-            <template v-if="!upgrade.resultMessage">
-              <k-box :html="true" theme="negative" :text="$t('simplestats.info.database.upgrade.note.negative')" />
-              <br/>
-              <k-bar>
-                <k-checkbox-input
-                  :checked="upgrade.consent"
-                  :label="$t('simplestats.info.database.upgrade.consent')"
-                  @input="upgrade.consent = $event"
-                />
-                <k-button
-                  variant="filled"
-                  :disabled="!upgrade.consent"
-                  :icon="upgrade.isUpgrading ? 'loader' : null"
-                  :text="$t('simplestats.info.database.upgrade.button')"
-                  @click="requestUpgrade"
-                />
-              </k-bar>
+          <k-empty
+            v-if="isLoading"
+            icon="loader"
+            layout="cards"
+            :text="$t('simplestats.chart.loading')"
+          />
+          <template v-else>
+            <template v-if="upgrade.required">
+              <template v-if="!upgrade.resultMessage">
+                <k-box :html="true" theme="negative" :text="$t('simplestats.info.database.upgrade.note.negative')" />
+                <br/>
+                <k-bar>
+                  <k-checkbox-input
+                    :checked="upgrade.consent"
+                    :label="$t('simplestats.info.database.upgrade.consent')"
+                    @input="upgrade.consent = $event"
+                  />
+                  <k-button
+                    variant="filled"
+                    :disabled="!upgrade.consent || upgrade.isUpgrading"
+                    :icon="upgrade.isUpgrading ? 'loader' : null"
+                    :text="$t('simplestats.info.database.upgrade.button')"
+                    @click="requestUpgrade"
+                  />
+                </k-bar>
+              </template>
+
+              <k-box v-else :html="true" :theme="upgrade.resultTheme" :text="upgrade.resultMessage" />
             </template>
 
-            <k-box v-else :html="true" :theme="upgrade.resultTheme" :text="upgrade.resultMessage" />
+            <k-box v-else theme="text" :text="$t('simplestats.info.database.upgrade.note.positive')" />
           </template>
-
-          <k-box v-else theme="text" :text="$t('simplestats.info.database.upgrade.note.positive')" />
         </k-section>
       </k-column>
     </k-grid>
@@ -79,6 +102,8 @@
 export default {
   data() {
     return {
+      isLoading: true,
+
       database: {
         history: [],
         historyLabels: {},
@@ -92,6 +117,7 @@ export default {
       },
 
       requirements: {
+        isLoading: true,
         passed: true,
         message: 'unknown'
       },
@@ -171,12 +197,14 @@ export default {
         timeframes: response.databaseTimeframes
       });
       this.upgrade.required = response.upgradeRequired;
+      this.isLoading = false;
     },
 
     async loadRequirements() {
       const response = await this.$api.get('simplestats/database/requirements');
       this.requirements.message = response.dbRequirements;
       this.requirements.passed = response.dbRequirementsPassed;
+      this.requirements.isLoading = false;
     },
 
     async requestUpgrade() {

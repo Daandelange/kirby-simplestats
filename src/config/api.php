@@ -119,21 +119,23 @@ return [
                 'pattern' => 'simplestats/database/requirements',
                 'method'  => 'GET',
                 'action'  => $wrapAction(function (): array {
-                    $versionArray = explode('.', kirby()->version());
+                    $phpVersion = PHP_VERSION;
+                    $kirbyVersion = kirby()->version();
+                    $missingSqliteRequirements = SimpleStatsDb::getMissingSqliteRequirements();
                     $reqs = [
                         'php'    => true, // Kirby 6 refuses to boot on unsupported PHP versions
-                        'kirby' => (int)$versionArray[0] === 6,
-                        'sqlite3'=> class_exists('SQLite3') && in_array('pdo_sqlite', get_loaded_extensions()) && in_array('sqlite3', get_loaded_extensions()),
+                        'kirby' => (int)explode('.', $kirbyVersion)[0] === 6,
+                        'sqlite' => $missingSqliteRequirements === [],
                     ];
 
-                    $dbRequirements = "PHP=" . ($reqs['php'] ? 'OK' : 'ERROR') . ', ';
-                    $dbRequirements .= "SQLite3=" . ($reqs['sqlite3'] ? 'OK' : 'ERROR') . ', ';
+                    $dbRequirements = "PHP=" . ($reqs['php'] ? 'OK (' . $phpVersion . ')' : 'ERROR') . ', ';
+                    $dbRequirements .= "SQLite=" . ($reqs['sqlite'] ? 'OK' : 'ERROR (missing: ' . implode(', ', $missingSqliteRequirements) . ')') . ', ';
                     $dbRequirements .= "Kirby=" . ($reqs['kirby'] ? 'OK' : 'ERROR') . ' --- --- --- ';
                     $dbRequirements .= 'PHP Extensions=' . implode(', ', get_loaded_extensions());
 
                     return [
                         'dbRequirements'       => $dbRequirements,
-                        'dbRequirementsPassed' => $reqs['php'] && $reqs['kirby'] && $reqs['sqlite3'],
+                        'dbRequirementsPassed' => $reqs['php'] && $reqs['kirby'] && $reqs['sqlite'],
                     ];
                 }, true) // admin only
             ],

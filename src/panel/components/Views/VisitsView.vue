@@ -10,6 +10,7 @@
         :label="$t('simplestats.visits.visitsovertime')"
         :chart-data="charts.visitsOverTime.data"
         :chart-labels="charts.visitsOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.visits')"
         :x-time-axis="true"
@@ -26,6 +27,7 @@
         :label="$t('simplestats.visits.pagevisitsovertime')"
         :chart-data="sortedPageVisitsOverTime"
         :chart-labels="charts.pageVisitsOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.visits')"
         :stacked="true"
@@ -44,6 +46,7 @@
         :label="$t('simplestats.visits.languagesovertime')"
         :chart-data="charts.languagesOverTime.data"
         :chart-labels="charts.languagesOverTime.labels"
+        :is-loading="isLoading"
         :x-title="$t('simplestats.chart.time')"
         :y-title="$t('simplestats.chart.visits')"
         :stacked="true"
@@ -62,6 +65,7 @@
         :label="$t('simplestats.visits.globallanguages')"
         :chart-data="charts.globalLanguages.data"
         :chart-labels="charts.globalLanguages.labels"
+        :is-loading="isLoading"
         :auto-colorize="true"
       />
     </k-column>
@@ -72,6 +76,7 @@
         :label="$t('simplestats.visits.visitedpages')"
         :rows="table.rows"
         :columns="table.columns"
+        :is-loading="isLoading"
         @row="onRowClick"
       />
     </k-column>
@@ -174,7 +179,8 @@ export default {
     onRowClick(eventData){
       // Open the drawer if oo
       if(eventData?.row?.uid){
-        this.openDrawer(eventData.rowIndex);
+        const rowIndex = this.table.rows.findIndex(row => row.uid === eventData.row.uid);
+        if (rowIndex !== -1) this.openDrawer(rowIndex);
       }
     },
     onNext(){

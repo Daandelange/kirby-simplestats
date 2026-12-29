@@ -17,23 +17,26 @@
     </template>
 
     <!-- Chart -->
-    <component
+    <div
       v-if="hasData"
-      :is="type + 'Chart'"
-      :chart-data="fullChartData"
-      :chart-options="fullChartOptions"
-      :height="height"
-      ref="chart"
       class="k-simplestats-chart-wrapper"
-    />
+      :style="{ height: chartContainerHeight }"
+    >
+      <component
+        :is="type + 'Chart'"
+        :data="fullChartData"
+        :options="fullChartOptions"
+        ref="chart"
+      />
+    </div>
 
     <!-- Empty state -->
     <k-empty
       v-else
-      :icon="isLoading?'loader':'chart'"
+      :icon="isLoading ? 'loader' : 'chart'"
       layout="cards"
       :text="emptyText"
-      :style="{ height: emptyHeight }"
+      :style="{ height: chartContainerHeight }"
     />
   </k-section>
 </template>
@@ -46,6 +49,14 @@ export default {
   mixins: [chartUtils],
 
   components: { LineChart, BarChart, PieChart },
+
+  mounted() {
+    document.addEventListener('visibilitychange', this.refreshChart);
+  },
+
+  beforeUnmount() {
+    document.removeEventListener('visibilitychange', this.refreshChart);
+  },
 
   props: {
     label: String,
@@ -64,6 +75,10 @@ export default {
     chartOptions: {
       type: Object,
       default: () => ({})
+    },
+    isLoading: {
+      type: Boolean,
+      default: false
     },
     download: {
       type: [String, Boolean],
@@ -89,12 +104,14 @@ export default {
     },
 
     emptyText() {
+      if (this.isLoading) return this.$t('simplestats.chart.loading');
+
       return this.chartData.length === 0
         ? this.$t('simplestats.chart.empty')
         : this.$t('simplestats.chart.nodatatimeframe');
     },
 
-    emptyHeight() {
+    chartContainerHeight() {
       const spacing = this.type === 'Pie' ? '--spacing-10' : '--spacing-8';
       return `calc(${this.height}px + var(${spacing}))`;
     },
@@ -104,12 +121,28 @@ export default {
       const suffix = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
       return String(this.download || 'MyChart.png').replace('.png', `-${suffix}.png`);
     }
+  },
+
+  methods: {
+    refreshChart() {
+      if (document.visibilityState !== 'visible') return;
+
+      this.$nextTick(() => {
+        const chart = this.$refs.chart?.chart;
+        if (!chart) return;
+
+        chart.resize();
+        chart.update('none');
+      });
+    }
   }
 };
 </script>
 
 <style>
 .k-simplestats-chart .k-simplestats-chart-wrapper {
+  position: relative;
+  box-sizing: border-box;
   background-color: var(--table-color-back);
   padding: var(--spacing-4) var(--spacing-3);
   box-shadow: var(--shadow);

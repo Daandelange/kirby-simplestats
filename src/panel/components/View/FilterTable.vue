@@ -10,25 +10,47 @@
       />
     </template>
 
-    <k-input
-      v-if="isSearchable && showSearch"
-      ref="searchInput"
-      :value="searchTerm"
-      @input="searchTerm = $event"
-      icon="search"
-      type="text"
-      class="k-models-section-search"
-      :placeholder="$t('simplestats.table.filter.placeholder')"
+    <k-empty
+      v-if="isLoading"
+      icon="loader"
+      layout="cards"
+      :text="$t('simplestats.chart.loading')"
     />
 
-    <k-table
-      :index="false"
-      :columns="columns"
-      :rows="sortedFilteredRows"
-      :empty="emptyText"
-      @header="onHeaderClick"
-      @cell="onCellClick"
-    />
+    <template v-else>
+      <k-input
+        v-if="isSearchable && showSearch"
+        ref="searchInput"
+        :value="searchTerm"
+        @input="searchTerm = $event"
+        icon="search"
+        type="text"
+        class="k-modellist-field-search"
+        :placeholder="$t('simplestats.table.filter.placeholder')"
+      />
+
+      <k-table
+        :index="false"
+        :columns="columns"
+        :rows="paginatedRows"
+        :empty="emptyText"
+        @header="onHeaderClick"
+        @cell="onCellClick"
+      />
+
+      <div
+        v-if="sortedFilteredRows.length > pageSize"
+        class="k-simplestats-filter-table-pagination"
+      >
+        <k-pagination
+          :page="page"
+          :total="sortedFilteredRows.length"
+          :limit="pageSize"
+          :details="true"
+          @paginate="page = $event.page"
+        />
+      </div>
+    </template>
   </k-section>
 </template>
 
@@ -37,6 +59,10 @@ export default {
   props: {
     label: String,
     columns: Object,
+    isLoading: {
+      type: Boolean,
+      default: false
+    },
     rows: {
       type: Array,
       default: () => []
@@ -48,7 +74,9 @@ export default {
       searchTerm: '',
       showSearch: false,
       sortBy: null,
-      sortAsc: true
+      sortAsc: true,
+      page: 1,
+      pageSize: 20
     };
   },
 
@@ -72,10 +100,23 @@ export default {
     sortedFilteredRows() {
       const filtered = this.filterRows(this.rows);
       return this.sortRows(filtered);
+    },
+
+    paginatedRows() {
+      const start = (this.page - 1) * this.pageSize;
+      return this.sortedFilteredRows.slice(start, start + this.pageSize);
     }
   },
 
   watch: {
+    searchTerm() {
+      this.page = 1;
+    },
+
+    rows() {
+      this.page = 1;
+    },
+
     showSearch(val) {
       if (!val) return;
 
@@ -106,17 +147,17 @@ export default {
       });
     },
 
-    sortRows(rows) {
-      if (!this.sortBy) return rows;
+    sortRows(rows, sortBy = this.sortBy, sortAsc = this.sortAsc) {
+      if (sortBy === null) return rows;
 
-      const { type } = this.columns[this.sortBy];
+      const { type } = this.columns[sortBy];
 
       return [...rows].sort((a, b) => {
-        const valueA = this.normalizeSortValue(a[this.sortBy], type);
-        const valueB = this.normalizeSortValue(b[this.sortBy], type);
+        const valueA = this.normalizeSortValue(a[sortBy], type);
+        const valueB = this.normalizeSortValue(b[sortBy], type);
 
         if (valueA === valueB) return 0;
-        return (valueA > valueB ? 1 : -1) * (this.sortAsc ? 1 : -1);
+        return (valueA > valueB ? 1 : -1) * (sortAsc ? 1 : -1);
       });
     },
 
@@ -125,6 +166,10 @@ export default {
         return Number(value) || 0;
       };
 
+      if (value && typeof value === 'object') {
+        value = value.text ?? value.label ?? '';
+      }
+
       return String(value ?? '').toLowerCase();
     },
 
@@ -132,12 +177,23 @@ export default {
       if (!column.sortable) return;
 
       if (this.sortBy !== columnIndex) {
+        const currentRows = this.sortedFilteredRows;
+        const sortDescendingByDefault = ['number', 'percentage', 'date'].includes(column.type);
+
         this.sortBy = columnIndex;
-        this.sortAsc = true;
+        if (sortDescendingByDefault) {
+          this.sortAsc = false;
+        } else {
+          const ascendingRows = this.sortRows(currentRows, columnIndex, true);
+          // Avoid a no-op first click when the rows are already in ascending order.
+          this.sortAsc = !ascendingRows.every((row, index) => row === currentRows[index]);
+        }
+        this.page = 1;
         return;
       };
 
       this.sortAsc = !this.sortAsc;
+      this.page = 1;
     },
     onCellClick(row, rowIndex){
       this.$emit('row', row, rowIndex);
@@ -149,5 +205,11 @@ export default {
 <style>
 .k-simplestats-filter-table .k-table thead tr th {
   cursor: pointer;
+}
+
+.k-simplestats-filter-table-pagination {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-2);
 }
 </style>

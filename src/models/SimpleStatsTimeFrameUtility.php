@@ -107,10 +107,10 @@ function getTimeFrameUtility() : SimpleStatsTimeFrameUtility {
 // Monthly timespan handler
 class SimpleStatsTimeFrameUtilityMonthly extends SimpleStatsTimeFrameUtility {
     public function getPeriodName(bool $plural=false) : string {
-        return $plural?t('simplestats.timeframe.week.plural','months'):t('simplestats.timeframe.week.singular','month');
+        return $plural?t('simplestats.timeframe.monthly.plural','months'):t('simplestats.timeframe.monthly.singular','month');
     }
     public function getPeriodAdjective() : string {
-        return t('simplestats.timeframe.week.name', 'Monthly');
+        return t('simplestats.timeframe.monthly.label', 'Monthly');
     }
     public function getTimeFromPeriod(int $period) : int {
         // Monthly version
@@ -141,10 +141,10 @@ class SimpleStatsTimeFrameUtilityMonthly extends SimpleStatsTimeFrameUtility {
 // Weekly timespan handler
 class SimpleStatsTimeFrameUtilityWeekly extends SimpleStatsTimeFrameUtility {
     public function getPeriodName(bool $plural=false) : string {
-        return $plural?t('simplestats.timeframe.week.plural', 'weeks'):t('simplestats.timeframe.week.singular', 'week');
+        return $plural?t('simplestats.timeframe.weekly.plural', 'weeks'):t('simplestats.timeframe.weekly.singular', 'week');
     }
     public function getPeriodAdjective() : string {
-        return t('simplestats.timeframe.week.name','Weekly');
+        return t('simplestats.timeframe.weekly.label','Weekly');
     }
     public function getTimeFromPeriod(int $period) : int {
         $year = substr(''.$period, 0,4);
@@ -176,16 +176,16 @@ class SimpleStatsTimeFrameUtilityWeekly extends SimpleStatsTimeFrameUtility {
 // Daily timespan handler
 class SimpleStatsTimeFrameUtilityDaily extends SimpleStatsTimeFrameUtility {
     public function getPeriodName(bool $plural=false) : string {
-        return $plural?t('simplestats.timeframe.day.plural', 'days'):t('simplestats.timeframe.day.singular', 'day');
+        return $plural?t('simplestats.timeframe.daily.plural', 'days'):t('simplestats.timeframe.daily.singular', 'day');
     }
     public function getPeriodAdjective() : string {
-        return t('simplestats.timeframe.day.name','Daily');
+        return t('simplestats.timeframe.daily.label','Daily');
     }
     public function getTimeFromPeriod(int $period) : int {
         $periodStr = ''.$period;
         $year = substr($periodStr, 0,4);
         $days = substr($periodStr, 4, strlen($periodStr)-4);
-        
+
         $time = false;
         if($days >=0 && $year >= 1000){
             $time = strtotime($year.'-01-01 +'.$days.'days');
