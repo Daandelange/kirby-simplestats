@@ -1,46 +1,56 @@
 <template>
   <k-section :label="label" class="k-simplestats-filter-table">
-    <k-button
-      v-if="isSearchable"
-      slot="options"
-      icon="filter"
-      size="xs"
-      variant="filled"
-      :text="$t('simplestats.table.filter')"
-      @click="toggleSearch"
-    />
-
-    <k-input
-      v-if="isSearchable && showSearch"
-      ref="searchInput"
-      v-model="searchTerm"
-      icon="search"
-      type="text"
-      class="k-models-section-search"
-      :placeholder="$t('simplestats.table.filter.placeholder')"
-    />
-
-    <k-table
-      :index="false"
-      :columns="columns"
-      :rows="paginatedRows"
-      :empty="emptyText"
-      @header="onHeaderClick"
-      @cell="onCellClick"
-    />
-
-    <div
-      v-if="sortedFilteredRows.length > pageSize"
-      class="k-simplestats-filter-table-pagination"
-    >
-      <k-pagination
-        :page="page"
-        :total="sortedFilteredRows.length"
-        :limit="pageSize"
-        :details="true"
-        @paginate="page = $event.page"
+    <template v-if="isSearchable" #options>
+      <k-button
+        icon="filter"
+        size="xs"
+        variant="filled"
+        :text="$t('simplestats.table.filter')"
+        @click="toggleSearch"
       />
-    </div>
+    </template>
+
+    <k-empty
+      v-if="isLoading"
+      icon="loader"
+      layout="cards"
+      :text="$t('simplestats.chart.loading')"
+    />
+
+    <template v-else>
+      <k-input
+        v-if="isSearchable && showSearch"
+        ref="searchInput"
+        :value="searchTerm"
+        @input="searchTerm = $event"
+        icon="search"
+        type="text"
+        class="k-models-section-search"
+        :placeholder="$t('simplestats.table.filter.placeholder')"
+      />
+
+      <k-table
+        :index="false"
+        :columns="columns"
+        :rows="paginatedRows"
+        :empty="emptyText"
+        @header="onHeaderClick"
+        @cell="onCellClick"
+      />
+
+      <div
+        v-if="sortedFilteredRows.length > pageSize"
+        class="k-simplestats-filter-table-pagination"
+      >
+        <k-pagination
+          :page="page"
+          :total="sortedFilteredRows.length"
+          :limit="pageSize"
+          :details="true"
+          @paginate="page = $event.page"
+        />
+      </div>
+    </template>
   </k-section>
 </template>
 
@@ -49,6 +59,10 @@ export default {
   props: {
     label: String,
     columns: Object,
+    isLoading: {
+      type: Boolean,
+      default: false
+    },
     rows: {
       type: Array,
       default: () => []
