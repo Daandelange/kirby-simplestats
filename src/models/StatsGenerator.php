@@ -126,8 +126,9 @@ class StatsGenerator extends SimpleStatsDb {
 
                     if($tracked){
                         $visitsCounter++;
-                        if(!isset($languagesCounter[$randomLang])) $languagesCounter[$randomLang]=1;
-                        else $languagesCounter[$randomLang]++;
+                        $languageCode = $randomLang ?? 'en';
+                        if(!isset($languagesCounter[$languageCode])) $languagesCounter[$languageCode]=1;
+                        else $languagesCounter[$languageCode]++;
                     }
                     else{
                         $errorCounter++;
@@ -146,7 +147,7 @@ class StatsGenerator extends SimpleStatsDb {
                                 continue;
                             }
                         }
-                        
+
                         // Randomize context
                         if((rand(0,99)%7)>2) $browserHeaders = static::getRandomHeaders();
                         $lang = $languages ? $languages[min(rand(0,count($languages)), count($languages)-1)] : null; // (1st lang has more chance)
@@ -156,8 +157,9 @@ class StatsGenerator extends SimpleStatsDb {
 
                         if( $tracked ){
                             $visitsCounter++;
-                            if( !isset($languagesCounter[$lang]) ) $languagesCounter[$lang]=1;
-                            else $languagesCounter[$lang]++;
+                            $languageCode = $lang ?? 'en';
+                            if( !isset($languagesCounter[$languageCode]) ) $languagesCounter[$languageCode]=1;
+                            else $languagesCounter[$languageCode]++;
                         }
                         else{
                             $errorCounter++;
@@ -242,7 +244,7 @@ class StatsGenerator extends SimpleStatsDb {
                 ],
             ];
         }
-        
+
         throw new \Kirby\Exception\PermissionException('You are not authorised to administrate statistics !');
         return [];
     }

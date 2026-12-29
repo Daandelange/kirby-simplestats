@@ -30,7 +30,7 @@
     <!-- Empty state -->
     <k-empty
       v-else
-      :icon="isLoading?'loader':'chart'"
+      :icon="isLoading ? 'loader' : 'chart'"
       layout="cards"
       :text="emptyText"
       :style="{ height: emptyHeight }"
@@ -46,6 +46,14 @@ export default {
   mixins: [chartUtils],
 
   components: { LineChart, BarChart, PieChart },
+
+  mounted() {
+    document.addEventListener('visibilitychange', this.refreshChart);
+  },
+
+  beforeUnmount() {
+    document.removeEventListener('visibilitychange', this.refreshChart);
+  },
 
   props: {
     label: String,
@@ -64,6 +72,10 @@ export default {
     chartOptions: {
       type: Object,
       default: () => ({})
+    },
+    isLoading: {
+      type: Boolean,
+      default: false
     },
     download: {
       type: [String, Boolean],
@@ -89,6 +101,8 @@ export default {
     },
 
     emptyText() {
+      if (this.isLoading) return this.$t('simplestats.chart.loading');
+
       return this.chartData.length === 0
         ? this.$t('simplestats.chart.empty')
         : this.$t('simplestats.chart.nodatatimeframe');
@@ -103,6 +117,20 @@ export default {
       const date = new Date();
       const suffix = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
       return String(this.download || 'MyChart.png').replace('.png', `-${suffix}.png`);
+    }
+  },
+
+  methods: {
+    refreshChart() {
+      if (document.visibilityState !== 'visible') return;
+
+      this.$nextTick(() => {
+        const chart = this.$refs.chart?.chart;
+        if (!chart) return;
+
+        chart.resize();
+        chart.update('none');
+      });
     }
   }
 };

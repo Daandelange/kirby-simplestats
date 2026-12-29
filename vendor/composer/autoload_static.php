@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit1e6f64c5826801f5eb982f660f815d2a
+class ComposerStaticInit07ab38e22d62e8526d1dab709075d91e
 {
     public static $prefixLengthsPsr4 = array (
         'd' =>
@@ -77,6 +77,8 @@ class ComposerStaticInit1e6f64c5826801f5eb982f660f815d2a
         'WhichBrowser\\Analyser\\Header' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header.php',
         'WhichBrowser\\Analyser\\Header\\Baidu' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/Baidu.php',
         'WhichBrowser\\Analyser\\Header\\BrowserId' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/BrowserId.php',
+        'WhichBrowser\\Analyser\\Header\\ClientHints' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/ClientHints.php',
+        'WhichBrowser\\Analyser\\Header\\ClientHints\\StructuredField' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/ClientHints/StructuredField.php',
         'WhichBrowser\\Analyser\\Header\\OperaMini' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/OperaMini.php',
         'WhichBrowser\\Analyser\\Header\\Puffin' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/Puffin.php',
         'WhichBrowser\\Analyser\\Header\\UCBrowserNew' => __DIR__ . '/..' . '/whichbrowser/parser/src/Analyser/Header/UCBrowserNew.php',
@@ -143,9 +145,9 @@ class ComposerStaticInit1e6f64c5826801f5eb982f660f815d2a
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit1e6f64c5826801f5eb982f660f815d2a::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit1e6f64c5826801f5eb982f660f815d2a::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit1e6f64c5826801f5eb982f660f815d2a::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit07ab38e22d62e8526d1dab709075d91e::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit07ab38e22d62e8526d1dab709075d91e::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit07ab38e22d62e8526d1dab709075d91e::$classMap;
 
         }, null, ClassLoader::class);
     }

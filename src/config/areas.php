@@ -36,9 +36,9 @@ return [
             'menu'  => true,
             'link'  => 'simplestats',
             'views' => [[
-                'pattern' => 'simplestats',
-                'action'  => function () use ($kirby, $tabs) {
-                    $tabKey = $kirby->request()->get('tab', 'pagevisits');
+                'pattern' => ['simplestats', 'simplestats/(:any)'],
+                'action'  => function ($routeTab = null) use ($kirby, $tabs) {
+                    $tabKey = $routeTab ?? 'pagevisits';
                     $tab    = $tabs[$tabKey] ?? $tabs['pagevisits'];
 
                     $timeSpan   = Stats::getDbTimeSpan();
